@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Svar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23000%22/%3E%3Cg%20transform%3D%22translate%282.4%202.6%29%20scale%28.85%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28160%2C224%2C171%29%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22rgb%28255%2C172%2C46%29%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28165%2C45%2C37%29%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22fc%22%3E%3Cpath%20d%3D%22M16%203C23.2%203%2029%208.4%2029%2015S23.2%2027%2016%2027c-1.7%200-3.3-.3-4.8-.8L5%2029l1.6-5.6C4.4%2021.2%203%2018.3%203%2015%203%208.4%208.8%203%2016%203Z%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath%20d%3D%22M16%203C23.2%203%2029%208.4%2029%2015S23.2%2027%2016%2027c-1.7%200-3.3-.3-4.8-.8L5%2029l1.6-5.6C4.4%2021.2%203%2018.3%203%2015%203%208.4%208.8%203%2016%203Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.07%22/%3E%3Cg%20clip-path%3D%22url%28%23fc%29%22%3E%3Cpath%20d%3D%22M0%2017.5c4-2.6%208-2.6%2012%200s8%202.6%2012%200%208-2.6%2012%200V32H0Z%22%20fill%3D%22url%28%23fg%29%22/%3E%3C/g%3E%3Cpath%20d%3D%22M16%203C23.2%203%2029%208.4%2029%2015S23.2%2027%2016%2027c-1.7%200-3.3-.3-4.8-.8L5%2029l1.6-5.6C4.4%2021.2%203%2018.3%203%2015%203%208.4%208.8%203%2016%203Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M9.2%209.6c1.4-1.5%203.3-2.4%205.4-2.6%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="An AI front desk that answers every WhatsApp, call and website enquiry in seconds, in 50+ languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap">
+<style>
+/* Layout: black stage, light oversized display type, square cards, pill buttons, one white band for the money section, iridescent fade used only on the rotating word and the liquid inside the logo mark. */
+:root {
+  /* Colors */
+  --color-obsidian: #000000;
+  --color-paper: #ffffff;
+  --color-inkstone: #181818;
+  --color-felt-gray: #6d6d6d;
+  --color-slate-pill: #636363;
+  --color-ash-mist: #9a9a9a;
+  --color-pewter: #808080;
+  --color-iridescent-fade: #a02d25;
+  --gradient-iridescent-fade: linear-gradient(90deg, rgb(160, 224, 171), rgb(255, 172, 46) 50%, rgb(165, 45, 37));
+
+  /* Typography — Font Families */
+  --font-roobert: 'Roobert', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-raleway: 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-system-ui: 'system-ui', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — Scale */
+  --text-caption: 12px;
+  --leading-caption: 1.19;
+  --tracking-caption: 0px;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.15;
+  --tracking-body-sm: 0px;
+  --text-body: 18px;
+  --leading-body: 1.21;
+  --tracking-body: 0px;
+  --text-subheading: 39px;
+  --leading-subheading: 1.19;
+  --tracking-subheading: 0px;
+  --text-subheading-lg: 45px;
+  --leading-subheading-lg: 1.15;
+  --tracking-subheading-lg: 0px;
+  --text-heading-sm: 54px;
+  --leading-heading-sm: 1.39;
+  --tracking-heading-sm: 0px;
+  --text-heading: 78px;
+  --leading-heading: 1.1;
+  --tracking-heading: 0px;
+  --text-heading-lg: 94px;
+  --leading-heading-lg: 0.76;
+  --tracking-heading-lg: 0px;
+  --text-display: 225px;
+  --leading-display: 1.25;
+  --tracking-display: 0px;
+
+  /* Typography — Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-28: 28px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-68: 68px;
+  --spacing-152: 152px;
+
+  /* Layout */
+  --page-max-width: 1078px;
+  --section-gap: 46px;
+  --card-padding: 34px;
+  --element-gap: 14px;
+
+  /* Border Radius */
+  --radius-lg: 10px;
+  --radius-full: 75.024px;
+
+  /* Named Radii */
+  --radius-tags: 75px;
+  --radius-cards: 0px;
+  --radius-images: 0px;
+  --radius-inputs: 0px;
+  --radius-buttons: 75px;
+
+  /* Surfaces */
+  --surface-paper: #ffffff;
+  --surface-slate-pill: #636363;
+  --surface-obsidian: #000000;
+  --surface-ash-mist: #9a9a9a;
+
+  /* ---- Page aliases: map the page's component names onto the tokens above ---- */
+  --font-mori: var(--font-roobert);
+  --color-just-black: var(--color-obsidian);
+  --color-surface-cream: var(--color-paper);
+  --color-surface-50: var(--color-ash-mist);
+  --color-surface-25: color-mix(in srgb, var(--color-paper) 16%, var(--color-obsidian));
+  --color-off-black: var(--color-inkstone);
+  --surface-canvas: var(--surface-obsidian);
+  --surface-nested-panel: var(--color-inkstone);
+  --surface-cream-surface: var(--surface-paper);
+  --accent-cream: var(--color-paper);
+  --gradient-cream: var(--color-paper);
+  --color-orangey: var(--color-iridescent-fade);
+  --text-body-lg: 20px;
+  --leading-body-lg: 1.45;
+  --tracking-body-lg: 0px;
+  --spacing-16: calc(var(--spacing-unit) * 4);
+  --spacing-20: calc(var(--spacing-unit) * 5);
+  --spacing-24: calc(var(--spacing-unit) * 6);
+  --spacing-32: calc(var(--spacing-unit) * 8);
+  --spacing-76: var(--spacing-68);
+  --spacing-96: var(--spacing-64);
+  --spacing-108: var(--spacing-152);
+  --radius-pills: var(--radius-tags);
+  --radius-smalltags: var(--radius-tags);
+  --section-pad: clamp(var(--spacing-64), 10vw, var(--spacing-152));
+
+  /* Responsive sizes derived from the scale */
+  --fs-display: clamp(60px, 14vw, var(--text-display));
+  --fs-heading-lg: clamp(44px, 7.5vw, var(--text-heading-lg));
+  --fs-heading: clamp(36px, 6vw, var(--text-heading));
+  --fs-heading-sm: clamp(30px, 4vw, var(--text-heading-sm));
+  --fs-subheading: clamp(24px, 3vw, var(--text-subheading));
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--surface-canvas);
+  color: var(--color-surface-cream);
+  font-family: var(--font-mori);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--surface-canvas);
+}
+
+.wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: var(--font-weight-regular); text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent-cream); outline-offset: 3px; border-radius: 4px; }
+
+.eyebrow {
+  font-size: var(--text-caption); line-height: var(--leading-caption);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-surface-50);
+  display: inline-flex; align-items: center; gap: var(--spacing-8);
+}
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cream); }
+.green-text { background: var(--gradient-iridescent-fade); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1, .final h2 { color: var(--color-surface-50); }
+.muted { color: var(--color-surface-50); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-8);
+  min-height: 48px; padding: 0 var(--spacing-24);
+  border-radius: var(--radius-buttons);
+  font: var(--font-weight-semibold) var(--text-body-sm)/1 var(--font-mori);
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--gradient-cream); color: var(--color-just-black); }
+.btn-ghost { background: transparent; color: var(--color-surface-cream); border-color: var(--color-surface-25); }
+.btn-ghost:hover { border-color: var(--color-surface-cream); }
+.btn-dark { background: var(--color-just-black); color: var(--color-surface-cream); }
+.btn .arrow { transition: transform .2s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* Nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(14,16,15,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-off-black);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-16); min-height: 68px; }
+.logo { font-weight: var(--font-weight-semibold); font-size: var(--text-body); text-decoration: none; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: var(--spacing-8); }
+.logo-svg { height: 30px; width: auto; display: block; color: var(--color-paper); }
+.logo-svg.small { height: 22px; color: var(--color-ash-mist); }
+.foot-brand { display: inline-flex; align-items: center; gap: var(--spacing-12); }
+.nav-links { display: none; gap: var(--spacing-32); font-size: var(--text-body-sm); }
+.nav-links a { text-decoration: none; color: var(--color-surface-50); transition: color .2s; }
+.nav-links a:hover { color: var(--color-surface-cream); }
+.nav .btn { min-height: 40px; padding: 0 var(--spacing-20); font-size: var(--text-caption); }
+@media (min-width: 900px) { .nav-links { display: flex; } }
+
+/* Hero */
+/* Hero: centred display headline, copy and CTAs under it, the chat demo as the product shot below */
+.hero { padding-block: var(--spacing-96) var(--section-gap); overflow: hidden; }
+.hero-head { display: grid; justify-items: center; text-align: center; }
+.hero h1 {
+  font-size: clamp(52px, 12vw, var(--text-display)); line-height: var(--leading-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero h1 .line { display: block; overflow: hidden; padding-block: 0.04em 0.1em; }
+.hero h1 .swap { display: inline-block; white-space: nowrap; }
+.hero h1 .ch { display: inline-block; will-change: transform; }
+.lang-tag { margin-top: var(--spacing-16); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-surface-50); letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.hero-grid { display: grid; justify-items: center; gap: var(--spacing-76); margin-top: var(--spacing-32); }
+.hero-copy { display: grid; justify-items: center; text-align: center; gap: var(--spacing-32); min-width: 0; }
+.lede { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); letter-spacing: var(--tracking-body-lg); max-width: 40ch; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-12); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-16); border-top: 1px solid var(--color-surface-25); padding-top: var(--spacing-24); width: min(560px, 100%); }
+.hero .demo { width: min(460px, 100%); text-align: left; }
+.stat b { display: block; font-size: var(--fs-subheading); font-weight: var(--font-weight-regular); letter-spacing: var(--tracking-subheading); font-variant-numeric: tabular-nums; }
+.stat span { font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-surface-50); }
+
+/* Demo phone */
+.demo { background: var(--surface-nested-panel); border-radius: var(--radius-lg); border: 1px solid var(--color-surface-25); overflow: hidden; min-width: 0; }
+.demo-tabs { display: flex; gap: 4px; padding: var(--spacing-8); border-bottom: 1px solid var(--color-surface-25); }
+.demo-tab {
+  flex: 1; min-height: 38px; border-radius: var(--radius-pills); border: 0; cursor: pointer;
+  background: transparent; color: var(--color-surface-50);
+  font: var(--font-weight-semibold) var(--text-caption)/1 var(--font-mori);
+}
+.demo-tab[aria-selected="true"] { background: var(--color-surface-cream); color: var(--color-just-black); }
+.demo-head { display: flex; align-items: center; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16); border-bottom: 1px solid var(--color-surface-25); }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-cream-surface); color: var(--color-just-black); display: grid; place-items: center; font-weight: var(--font-weight-semibold); font-size: var(--text-caption); flex: none; }
+.demo-head b { display: block; font-size: var(--text-body-sm); font-weight: var(--font-weight-semibold); }
+.demo-head small { font-size: 12px; color: var(--accent-cream); }
+.demo-body { padding: var(--spacing-16); display: flex; flex-direction: column; gap: var(--spacing-8); min-height: 430px; }
+.msg {
+  max-width: 85%; padding: 10px 14px; border-radius: 16px;
+  font-size: 15px; line-height: 1.4;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.msg.in { align-self: flex-start; background: var(--color-off-black); border: 1px solid var(--color-surface-25); border-bottom-left-radius: 4px; }
+.msg.out { align-self: flex-end; background: var(--surface-cream-surface); color: var(--color-just-black); border-bottom-right-radius: 4px; }
+.msg .meta { display: block; font-size: 11px; margin-top: 4px; opacity: .55; }
+.msg.pending { opacity: 0; transform: translateY(8px); }
+.msg .pay { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: var(--radius-pills); background: var(--color-just-black); color: var(--accent-cream); font-weight: var(--font-weight-semibold); font-size: 13px; }
+.msg.system { align-self: center; background: transparent; color: var(--color-surface-50); font-size: 12px; padding: 4px 0; text-align: center; }
+.demo-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16); border-top: 1px solid var(--color-surface-25); font-size: 12px; color: var(--color-surface-50); }
+.replay { background: none; border: 0; color: var(--color-surface-cream); font: var(--font-weight-semibold) 12px/1 var(--font-mori); cursor: pointer; padding: 6px 0; }
+
+/* Marquee */
+.marquee { border-block: 1px solid var(--color-off-black); overflow: hidden; padding-block: var(--spacing-20); }
+.marquee-track { display: flex; gap: var(--spacing-32); width: max-content; animation: scroll 38s linear infinite; }
+.marquee-track > span { font-size: var(--fs-subheading); letter-spacing: var(--tracking-subheading); color: var(--color-surface-50); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--spacing-32); }
+.marquee-track > span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color-surface-25); }
+.marquee span.hl { color: var(--color-surface-cream); }
+.marquee .it { display: inline-flex; align-items: center; gap: 14px; font-style: normal; }
+.marquee .lg { width: 0.85em; height: 0.85em; flex: none; }
+.marquee .glyph { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border-radius: 50%; border: 1.5px solid currentColor; font-size: 0.62em; font-weight: var(--font-weight-semibold); line-height: 1; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } }
+
+/* Sections */
+section.block { padding-block: var(--section-pad); }
+.section-head { display: grid; gap: var(--spacing-16); margin-bottom: var(--spacing-32); }
+.section-head h2 { font-size: var(--fs-heading-lg); line-height: var(--leading-heading-lg); letter-spacing: var(--tracking-heading-lg); }
+.section-head p { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--color-surface-50); max-width: 52ch; }
+@media (min-width: 900px) { .section-head.split { grid-template-columns: 1.3fr 1fr; align-items: end; gap: var(--spacing-76); } }
+
+/* Problem / calculator band */
+.cream { background: var(--surface-cream-surface); color: var(--color-just-black); }
+.cream .section-head p, .cream .muted { color: var(--color-felt-gray); }
+.calc { display: grid; gap: var(--spacing-24); }
+@media (min-width: 900px) { .calc { grid-template-columns: 1fr 1fr; gap: var(--spacing-32); } }
+.calc-inputs { display: grid; gap: var(--spacing-24); background: #fff; border-radius: var(--radius-cards); padding: var(--spacing-32) var(--card-padding); border: 1px solid var(--color-ash-mist); min-width: 0; }
+.field { display: grid; gap: var(--spacing-8); }
+.field-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacing-12); font-size: var(--text-body-sm); }
+.field-top output { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--color-just-black); height: 28px; }
+.calc-result { background: var(--color-just-black); color: var(--color-surface-cream); border-radius: var(--radius-cards); padding: var(--spacing-32) var(--card-padding); display: grid; align-content: space-between; gap: var(--spacing-32); min-width: 0; }
+.calc-result .big { font-size: clamp(48px, 8vw, var(--text-heading-lg)); line-height: 1; letter-spacing: var(--tracking-heading-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.calc-result .row { display: flex; flex-wrap: wrap; gap: var(--spacing-24); font-size: var(--text-body-sm); color: var(--color-surface-50); }
+.calc-result .row b { color: var(--color-surface-cream); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* Steps */
+.steps { display: grid; gap: 1px; background: var(--color-surface-25); border: 1px solid var(--color-surface-25); border-radius: var(--radius-cards); overflow: hidden; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step { background: var(--surface-canvas); padding: var(--spacing-32) var(--card-padding); display: grid; gap: var(--spacing-12); align-content: start; transition: background-color .25s ease; }
+.step:hover { background: var(--surface-nested-panel); }
+.step-n { font-size: var(--text-caption); color: var(--accent-cream); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.step h3 { font-size: var(--fs-subheading); letter-spacing: var(--tracking-subheading); line-height: var(--leading-subheading); }
+.step p { color: var(--color-surface-50); font-size: var(--text-body-sm); line-height: 1.45; }
+
+/* Owner report */
+.report-grid { display: grid; gap: var(--spacing-32); align-items: center; }
+@media (min-width: 900px) { .report-grid { grid-template-columns: 1fr 1fr; gap: var(--spacing-76); } }
+.report-copy { display: grid; gap: var(--spacing-24); min-width: 0; }
+.report-copy h2 { font-size: var(--fs-heading); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); }
+.report-copy p { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--color-surface-50); max-width: 40ch; }
+.report-card { background: var(--surface-nested-panel); border: 1px solid var(--color-surface-25); border-radius: var(--radius-lg); padding: var(--card-padding); display: grid; gap: var(--spacing-16); min-width: 0; }
+.report-card .tag { justify-self: start; font-size: 12px; padding: 4px 10px; border-radius: var(--radius-smalltags); background: var(--color-off-black); color: var(--color-surface-50); border: 1px solid var(--color-surface-25); }
+.report-card h3 { font-size: var(--text-body); font-weight: var(--font-weight-semibold); }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-12); }
+.kpi { background: var(--surface-canvas); border-radius: var(--radius-cards); padding: var(--spacing-16); display: grid; gap: 4px; }
+.kpi b { font-size: var(--fs-heading-sm); font-weight: var(--font-weight-regular); letter-spacing: var(--tracking-heading-sm); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: var(--text-caption); color: var(--color-surface-50); }
+.kpi.g b { color: var(--accent-cream); }
+.report-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-8); font-size: 15px; line-height: 1.4; }
+.report-card li { display: flex; gap: var(--spacing-12); }
+.report-card li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--gradient-iridescent-fade); }
+
+/* Industries */
+.industries { display: grid; gap: var(--spacing-16); }
+@media (min-width: 700px) { .industries { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .industries { grid-template-columns: repeat(3, 1fr); } }
+.ind { border-radius: var(--radius-cards); padding: var(--card-padding); display: grid; gap: var(--spacing-16); align-content: space-between; min-height: 260px; color: var(--color-just-black); transition: transform .25s ease; }
+.ind:hover { transform: translateY(-4px); }
+.ind h3 { font-size: var(--fs-subheading); letter-spacing: var(--tracking-subheading); line-height: var(--leading-subheading); }
+.ind .q { font-size: var(--text-body-sm); line-height: 1.45; background: rgba(14,16,15,.08); border-radius: var(--radius-cards); padding: var(--spacing-12) var(--spacing-16); }
+.ind .q small { display: block; font-size: 12px; opacity: .65; margin-bottom: 4px; }
+.ind .badge { justify-self: start; font-size: 12px; font-weight: var(--font-weight-semibold); padding: 5px 10px; border-radius: var(--radius-pills); background: var(--color-just-black); color: var(--accent-cream); }
+.ind { background: var(--color-inkstone); color: var(--color-paper); border-top: 1px solid var(--color-slate-pill); }
+.ind .q { background: var(--color-obsidian); }
+.ind .badge { background: var(--color-paper); color: var(--color-obsidian); }
+.ind.c1 { border-top: 2px solid transparent; border-image: var(--gradient-iridescent-fade) 1; }
+.ind.c6 { background: transparent; border: 1px dashed var(--color-slate-pill); }
+
+/* Visibility check */
+.vis { display: grid; gap: var(--spacing-32); }
+@media (min-width: 980px) { .vis { grid-template-columns: 1fr 1fr; gap: var(--spacing-76); align-items: start; } }
+.vis-form { display: grid; gap: var(--spacing-16); min-width: 0; }
+.input-group { display: grid; gap: var(--spacing-8); }
+label { font-size: var(--text-caption); color: var(--color-surface-50); }
+input[type="text"], input[type="tel"], select {
+  width: 100%; min-height: 52px; padding: 0 var(--spacing-16);
+  background: var(--surface-nested-panel); color: var(--color-surface-cream);
+  border: 1px solid var(--color-surface-25); border-radius: var(--radius-cards);
+  font: var(--text-body-sm)/1 var(--font-mori);
+}
+input::placeholder { color: var(--color-surface-50); }
+input:focus, select:focus { outline: none; border-color: var(--accent-cream); }
+.two { display: grid; gap: var(--spacing-16); }
+@media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+.form-note { font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-surface-50); }
+.success { border: 1px solid var(--accent-cream); background: rgba(241,230,189,.08); border-radius: var(--radius-cards); padding: var(--spacing-16); font-size: var(--text-body-sm); line-height: 1.45; }
+.engines { display: grid; gap: 1px; background: var(--color-surface-25); border: 1px solid var(--color-surface-25); border-radius: var(--radius-cards); overflow: hidden; min-width: 0; }
+.engine { background: var(--surface-nested-panel); padding: var(--spacing-16) var(--spacing-20); display: grid; grid-template-columns: 1fr auto; gap: 6px var(--spacing-16); align-items: center; }
+.engine b { font-size: var(--text-body-sm); font-weight: var(--font-weight-semibold); }
+.engine p { grid-column: 1 / -1; font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-surface-50); }
+.score { display: inline-flex; align-items: center; gap: 4px; }
+.score i { width: 18px; height: 6px; border-radius: 2px; background: var(--color-surface-25); }
+.score i.on { background: var(--surface-cream-surface); }
+.score small { margin-left: 8px; font-size: 12px; color: var(--color-surface-50); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.engines-head { background: var(--surface-canvas); padding: var(--spacing-12) var(--spacing-20); display: flex; justify-content: space-between; gap: var(--spacing-12); font-size: var(--text-caption); color: var(--color-surface-50); }
+
+/* Pricing */
+.plans { display: grid; gap: var(--spacing-16); }
+@media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+.plan { background: var(--surface-nested-panel); border: 1px solid var(--color-surface-25); border-radius: var(--radius-cards); padding: var(--spacing-32) var(--card-padding); display: grid; gap: var(--spacing-24); align-content: start; min-width: 0; }
+.plan.feature { background: var(--surface-cream-surface); color: var(--color-just-black); border-color: var(--surface-cream-surface); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12); }
+.plan h3 { font-size: var(--fs-subheading); letter-spacing: var(--tracking-subheading); }
+.plan .pop { font-size: 12px; font-weight: var(--font-weight-semibold); padding: 4px 10px; border-radius: var(--radius-pills); background: var(--color-just-black); color: var(--accent-cream); }
+.price { display: grid; gap: 4px; }
+.price b { font-size: var(--fs-heading-sm); font-weight: var(--font-weight-regular); letter-spacing: var(--tracking-heading-sm); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.price span { font-size: var(--text-caption); color: var(--color-surface-50); }
+.plan.feature .price span, .plan.feature .for { color: var(--color-felt-gray); }
+.for { font-size: var(--text-body-sm); line-height: 1.45; color: var(--color-surface-50); }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-12); font-size: var(--text-body-sm); line-height: 1.35; }
+.plan li { display: flex; gap: var(--spacing-12); }
+.plan li::before { content: ""; flex: none; width: 14px; height: 8px; margin-top: 4px; border-left: 2px solid var(--accent-cream); border-bottom: 2px solid var(--accent-cream); transform: rotate(-45deg); }
+.plan.feature li::before { border-color: var(--color-just-black); }
+.plan .btn { justify-self: start; }
+.guarantee { margin-top: var(--spacing-24); display: flex; flex-wrap: wrap; gap: var(--spacing-16); align-items: center; justify-content: space-between; border: 1px solid var(--color-surface-25); border-radius: var(--radius-cards); padding: var(--spacing-20) var(--card-padding); }
+.guarantee p { font-size: var(--text-body); line-height: 1.4; max-width: 60ch; }
+
+/* FAQ */
+.faq { display: grid; border-top: 1px solid var(--color-surface-25); }
+.faq details { border-bottom: 1px solid var(--color-surface-25); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--spacing-24); padding-block: var(--spacing-24); font-size: var(--text-body-lg); line-height: 1.3; letter-spacing: var(--tracking-body-lg); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-size: 28px; line-height: 0.9; color: var(--accent-cream); transition: transform .25s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: var(--spacing-24); color: var(--color-surface-50); font-size: var(--text-body-sm); line-height: 1.55; max-width: 70ch; }
+
+/* Final CTA */
+.final { padding-block: var(--spacing-108) var(--section-gap); }
+.final h2 { font-size: var(--fs-display); line-height: var(--leading-display); letter-spacing: clamp(-4.48px, -0.02em, -1px); }
+.final-grid { display: grid; gap: var(--spacing-32); margin-top: var(--spacing-32); }
+@media (min-width: 980px) { .final-grid { grid-template-columns: 1fr 1fr; gap: var(--spacing-76); } }
+.final-grid > p { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--color-surface-50); max-width: 36ch; }
+
+footer { border-top: 1px solid var(--color-off-black); padding-block: var(--spacing-32); font-size: var(--text-caption); color: var(--color-surface-50); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-16); }
+
+/* Token-faithful overrides */
+.section-head h2 { line-height: var(--leading-heading); font-weight: var(--font-weight-light); }
+.hero h1, .final h2 { font-weight: var(--font-weight-light); letter-spacing: var(--tracking-display); }
+.hero h1 { line-height: 1.02; }
+.final h2 { line-height: 1; }
+.report-copy h2, .step h3, .ind h3, .plan h3 { font-weight: var(--font-weight-light); }
+.eyebrow, .lang-tag, .stat span, .step-n, label, .form-note, .demo-foot, .engines-head, .tag, .kpi span { font-family: var(--font-raleway); }
+.btn { font-family: var(--font-raleway); }
+.success { background: var(--color-inkstone); border-color: var(--color-paper); }
+
+/* ---------- Liquid theme: the iridescent fade as a slow-moving liquid behind the hero, glass panels on top ---------- */
+.hero { position: relative; isolation: isolate; padding-bottom: var(--section-pad); }
+.liquid { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.liquid canvas { width: 100%; height: 100%; display: block; opacity: 0.7; }
+.liquid-fallback { position: absolute; left: 50%; bottom: -10%; width: min(1100px, 140vw); aspect-ratio: 1.6; transform: translateX(-50%); border-radius: 50%; background: var(--gradient-iridescent-fade); filter: blur(90px); opacity: 0.35; }
+.liquid.gl .liquid-fallback { display: none; }
+
+/* Liquid glass surfaces */
+.nav { background: color-mix(in srgb, var(--color-obsidian) 55%, transparent); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid color-mix(in srgb, var(--color-paper) 10%, transparent); }
+.demo, .btn-ghost {
+  background: color-mix(in srgb, var(--color-paper) 7%, transparent);
+  backdrop-filter: blur(28px) saturate(1.7); -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-paper) 28%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-obsidian) 40%, transparent);
+}
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-paper) 12%, transparent); border-color: color-mix(in srgb, var(--color-paper) 35%, transparent); }
+.demo { border-radius: 22px; }
+.demo-tabs, .demo-head, .demo-foot { border-color: color-mix(in srgb, var(--color-paper) 12%, transparent); }
+.demo-tabs { background: color-mix(in srgb, var(--color-obsidian) 25%, transparent); }
+.msg.in { background: color-mix(in srgb, var(--color-obsidian) 45%, transparent); border-color: color-mix(in srgb, var(--color-paper) 14%, transparent); }
+.msg.out { background: color-mix(in srgb, var(--color-paper) 92%, transparent); }
+
+/* The gradient word flows like liquid */
+.hero .green-text, .final .green-text { background-size: 220% 100%; animation: flow 7s ease-in-out infinite alternate; }
+@keyframes flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .hero .green-text, .final .green-text { animation: none; } }
+
+.nav-actions { display: inline-flex; align-items: center; gap: var(--spacing-16); }
+.nav-login { color: var(--color-ash-mist); text-decoration: none; font-size: var(--text-body-sm); }
+.nav-login:hover { color: var(--color-paper); }
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Svar home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 32" role="img" aria-label="Svar"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgb(160,224,171)"/><stop offset=".5" stop-color="rgb(255,172,46)"/><stop offset="1" stop-color="rgb(165,45,37)"/></linearGradient><clipPath id="nc"><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z"/></clipPath></defs><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z" fill="currentColor" fill-opacity=".07"/><g clip-path="url(#nc)"><path d="M0 17.5c4-2.6 8-2.6 12 0s8 2.6 12 0 8-2.6 12 0V32H0Z" fill="url(#ng)"/></g><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 9.6c1.4-1.5 3.3-2.4 5.4-2.6" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(42 -4.6) scale(1.17)"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.6C9 12.9 7.6 12 5.8 12 3.8 12 2.4 13.1 2.4 14.7c0 1.6 1.4 2.3 3.6 2.8 2.4.5 4.2 1.3 4.2 3.4 0 1.9-1.8 3.1-4.2 3.1-2.1 0-3.6-1-4.4-2.6"/><path d="M14.2 12l5.4 12 5.4-12"/><path d="M40 12v12M40 18a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z"/><path d="M45 24V12m0 5.4c0-3.3 2.2-5.4 5.4-5.4"/></g></g></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#industries">Industries</a>
+      <a href="#visibility">AI visibility</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="nav-actions"><a class="nav-login" href="/login">Log in</a><a class="btn btn-primary" href="#demo">Book a demo</a></span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="liquid" id="liquid" aria-hidden="true"><div class="liquid-fallback"></div><canvas id="liquid-canvas"></canvas></div>
+    <div class="wrap">
+      <div class="hero-head">
+        <h1 aria-label="Every enquiry, answered."><span class="line" aria-hidden="true" id="hero-l1">Every enquiry,</span><span class="line" aria-hidden="true"><span class="swap green-text" id="hero-swap" lang="en">answered.</span></span></h1>
+        <p class="lang-tag" id="lang-tag" aria-hidden="true">English</p>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="lede">An AI agent that replies on WhatsApp, picks up calls and chats on your website in 5 seconds, in your customer's own language. It books appointments, follows up and collects payments while your team sleeps.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#demo">Get your front desk live in 7 days <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost" href="#visibility">Free AI visibility check</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>5 sec</b><span>first reply, any hour</span></div>
+            <div class="stat"><b>3</b><span>channels, one agent</span></div>
+            <div class="stat"><b>50+</b><span>languages</span></div>
+          </div>
+        </div>
+
+        <div class="demo" aria-label="Example conversation with the AI front desk">
+          <div class="demo-tabs" role="tablist">
+            <button class="demo-tab" role="tab" id="tab-wa" aria-selected="true" data-channel="wa">WhatsApp</button>
+            <button class="demo-tab" role="tab" id="tab-call" aria-selected="false" data-channel="call">Phone call</button>
+            <button class="demo-tab" role="tab" id="tab-web" aria-selected="false" data-channel="web">Website</button>
+          </div>
+          <div class="demo-head">
+            <span class="avatar" aria-hidden="true">SM</span>
+            <div><b>Sunrise Montessori</b><small id="demo-status">AI front desk · online</small></div>
+          </div>
+          <div class="demo-body" id="demo-body" role="log" aria-live="polite"></div>
+          <div class="demo-foot">
+            <span>Example conversation · try the live agent below</span>
+            <button class="replay" id="replay" type="button">Replay &#8635;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Channels, languages and tools supported">
+    <div class="marquee-track">
+      <span class="hl"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone calls</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>Website chat</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram DMs</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 00-.64.05l-2.39 1.05a.96.96 0 01-1.35-.85l-.07-2.14a.97.97 0 00-.32-.68A11.39 11.389 0 01.002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.6c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 00-2.61.48z"/></svg>Messenger</em></span><span class="hl"><em class="it"><b class="glyph" aria-hidden="true">A</b>English</em></span><span><em class="it"><b class="glyph" aria-hidden="true">Ñ</b>Español</em></span><span><em class="it"><b class="glyph" aria-hidden="true">Ç</b>Français</em></span><span class="hl"><em class="it"><b class="glyph" aria-hidden="true">ع</b>العربية</em></span><span><em class="it"><b class="glyph" aria-hidden="true">अ</b>हिन्दी</em></span><span><em class="it"><b class="glyph" aria-hidden="true">中</b>中文</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe payments</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg>Google Calendar</em></span><span><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg>Google Sheets</em></span>
+      <span class="hl" aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone calls</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>Website chat</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram DMs</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 00-.64.05l-2.39 1.05a.96.96 0 01-1.35-.85l-.07-2.14a.97.97 0 00-.32-.68A11.39 11.389 0 01.002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.6c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 00-2.61.48z"/></svg>Messenger</em></span><span class="hl" aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">A</b>English</em></span><span aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">Ñ</b>Español</em></span><span aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">Ç</b>Français</em></span><span class="hl" aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">ع</b>العربية</em></span><span aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">अ</b>हिन्दी</em></span><span aria-hidden="true"><em class="it"><b class="glyph" aria-hidden="true">中</b>中文</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe payments</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg>Google Calendar</em></span><span aria-hidden="true"><em class="it"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg>Google Sheets</em></span>
+    </div>
+  </div>
+
+  <!-- PROBLEM + CALCULATOR -->
+  <section class="block cream" id="calculator">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>What missed enquiries cost you.</h2>
+        <p>Most enquiries come after 7 pm and on Sundays, when nobody is at the desk. Move the sliders to match your business.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-inputs">
+          <div class="field">
+            <div class="field-top"><label for="c-enq">Enquiries per week</label><output id="o-enq" for="c-enq">60</output></div>
+            <input type="range" id="c-enq" min="10" max="500" step="5" value="60">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="c-miss">Enquiries missed or answered late</label><output id="o-miss" for="c-miss">30%</output></div>
+            <input type="range" id="c-miss" min="5" max="70" step="1" value="30">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="c-conv">Enquiries that become customers</label><output id="o-conv" for="c-conv">15%</output></div>
+            <input type="range" id="c-conv" min="2" max="50" step="1" value="15">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="c-val">Value of one customer</label><output id="o-val" for="c-val">$3,000</output></div>
+            <input type="range" id="c-val" min="100" max="20000" step="100" value="3000">
+          </div>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <div>
+            <span class="eyebrow">Revenue you lose every month</span>
+            <div class="big" id="r-lost">$35,073</div>
+          </div>
+          <div class="row">
+            <span>Missed enquiries a month <b id="r-missed">78</b></span>
+            <span>Customers lost <b id="r-cust">12</b></span>
+            <span>Per year <b id="r-year">$420.9K</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>From hello to paid, without you.</h2>
+        <p>The agent is trained on your real fees, timings, policies and calendar. When something needs a person, it hands over to your team on WhatsApp with the full chat.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="step-n">STEP 01</span><h3>Answers</h3><p>Replies on WhatsApp, phone and website in under 5 seconds, in the language the customer writes in.</p></article>
+        <article class="step"><span class="step-n">STEP 02</span><h3>Qualifies</h3><p>Asks the questions your staff would: age, class, location, budget, timeline. Saves every answer to your sheet or CRM.</p></article>
+        <article class="step"><span class="step-n">STEP 03</span><h3>Books</h3><p>Offers real open slots from your calendar and books the visit, consultation or site tour. Sends reminders the day before.</p></article>
+        <article class="step"><span class="step-n">STEP 04</span><h3>Follows up</h3><p>Messages people who went quiet on day 1, day 3 and day 7. Most lost leads are lost because nobody followed up.</p></article>
+        <article class="step"><span class="step-n">STEP 05</span><h3>Collects</h3><p>Sends a secure payment link (Stripe, PayPal or your local gateway) for registrations, deposits or consultation fees, and confirms the payment in the chat.</p></article>
+        <article class="step"><span class="step-n">STEP 06</span><h3>Reports</h3><p>You get one WhatsApp message every evening with enquiries, bookings, payments and the chats that need you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER REPORT -->
+  <section class="block">
+    <div class="wrap report-grid">
+      <div class="report-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Your 9 pm report</span>
+        <h2>Know exactly what happened today.</h2>
+        <p>No dashboard to log into. The numbers come to your WhatsApp, with the three conversations that need a human reply.</p>
+      </div>
+      <div class="report-card">
+        <span class="tag">Example report</span>
+        <h3>Sunrise Montessori · Sat, 5 Dec</h3>
+        <div class="kpis">
+          <div class="kpi"><b>38</b><span>New enquiries</span></div>
+          <div class="kpi"><b>12</b><span>Campus visits booked</span></div>
+          <div class="kpi g"><b>4</b><span>Registrations paid</span></div>
+          <div class="kpi g"><b>$600</b><span>Collected online</span></div>
+        </div>
+        <ul>
+          <li>Parent asking about a sibling discount. Needs your decision.</li>
+          <li>Two parents want a Sunday visit. No slots open on Sunday.</li>
+          <li>9 enquiries came between 9 pm and 7 am. All answered.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="block" id="industries">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>Trained for your kind of business.</h2>
+        <p>Each agent starts from a playbook for your industry, with the questions your customers actually ask.</p>
+      </div>
+      <div class="industries">
+        <article class="ind c1">
+          <span class="badge">Most popular</span>
+          <h3>Schools and preschools</h3>
+          <p class="q"><small>Parent, 10:42 pm</small>What are the kindergarten fees? Is there a school bus from downtown?</p>
+        </article>
+        <article class="ind c2">
+          <h3>Coaching institutes</h3>
+          <p class="q"><small>Student, 11:15 pm</small>When does the next SAT prep batch start? Is the first class free?</p>
+        </article>
+        <article class="ind c3">
+          <h3>Clinics and dental</h3>
+          <p class="q"><small>Patient, 7:05 am</small>Can I get a root canal consult tomorrow evening? What does it cost?</p>
+        </article>
+        <article class="ind c4">
+          <h3>Real estate</h3>
+          <p class="q"><small>Buyer, Sunday 4:30 pm</small>What does a 2-bedroom cost in the Marina project? Can I visit tomorrow?</p>
+        </article>
+        <article class="ind c5">
+          <h3>Salons and gyms</h3>
+          <p class="q"><small>Customer, 9:50 pm</small>Do you have a bridal makeup trial slot this Friday? Please send the package price.</p>
+        </article>
+        <article class="ind c6">
+          <h3>Something else?</h3>
+          <p class="q"><small>You</small>If customers ask you the same 20 questions every day, the agent can answer them.</p>
+          <a class="btn btn-ghost" href="#demo">Tell us about your business</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI VISIBILITY -->
+  <section class="block" id="visibility">
+    <div class="wrap vis">
+      <div class="vis-form">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Free check</span>
+          <h2>Does ChatGPT recommend you?</h2>
+          <p>Parents and customers now ask AI assistants "best preschool near me" instead of searching. We check whether you show up, and what to fix if you don't.</p>
+        </div>
+        <form id="vis-form" class="vis-form" novalidate>
+          <div class="two">
+            <div class="input-group"><label for="v-name">Business name</label><input type="text" id="v-name" placeholder="Sunrise Montessori" required></div>
+            <div class="input-group"><label for="v-city">City and area</label><input type="text" id="v-city" placeholder="Austin, Texas" required></div>
+          </div>
+          <div class="input-group"><label for="v-wa">WhatsApp number for the report</label><input type="tel" id="v-wa" placeholder="+1 555 010 0000" inputmode="tel" required></div>
+          <div><button class="btn btn-primary" type="submit">Run my free check <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
+          <p class="form-note" id="vis-note">Your report arrives on WhatsApp within 24 hours. We never share your number.</p>
+        </form>
+      </div>
+      <div class="engines" aria-label="Sample visibility report">
+        <div class="engines-head"><span>Sample report</span><span>"Best preschool in Austin" · answers that name you</span></div>
+        <div class="engine"><b>ChatGPT</b><span class="score" role="img" aria-label="Mentioned in 0 of 3 answers"><i></i><i></i><i></i><small>0 / 3</small></span><p>Recommends 3 competitors. Your school has no reviews or fee page it can read.</p></div>
+        <div class="engine"><b>Google AI Overview</b><span class="score" role="img" aria-label="Mentioned in 1 of 3 answers"><i class="on"></i><i></i><i></i><small>1 / 3</small></span><p>Listed with outdated timings from a 2023 directory page.</p></div>
+        <div class="engine"><b>Perplexity</b><span class="score" role="img" aria-label="Mentioned in 0 of 3 answers"><i></i><i></i><i></i><small>0 / 3</small></span><p>Cites Yelp and a parent forum. Neither lists you.</p></div>
+        <div class="engine"><b>Gemini</b><span class="score" role="img" aria-label="Mentioned in 3 of 3 answers"><i class="on"></i><i class="on"></i><i class="on"></i><small>3 / 3</small></span><p>Pulled from your Google Business Profile. Keep it updated.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>Simple pricing. Live in 7 days.</h2>
+        <p>One-time setup, then a monthly fee that covers hosting, WhatsApp costs up to your limit, improvements and support.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><h3>Starter</h3></div>
+          <div class="price"><b>$299<small style="font-size:var(--text-body-sm)">/mo</small></b><span>+ $999 one-time setup</span></div>
+          <p class="for">For a single branch that wants to stop missing WhatsApp enquiries.</p>
+          <ul>
+            <li>WhatsApp and website chat</li>
+            <li>2 languages</li>
+            <li>Up to 1,000 conversations a month</li>
+            <li>Visit booking with reminders</li>
+            <li>Daily WhatsApp report</li>
+          </ul>
+          <a class="btn btn-ghost" href="#demo">Start with Starter</a>
+        </article>
+        <article class="plan feature">
+          <div class="plan-top"><h3>Growth</h3><span class="pop">Most picked</span></div>
+          <div class="price"><b>$599<small style="font-size:var(--text-body-sm)">/mo</small></b><span>+ $1,999 one-time setup</span></div>
+          <p class="for">For businesses that get calls as well as messages, and want every lead followed up.</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>AI phone receptionist</li>
+            <li>5 languages</li>
+            <li>Day 1, 3, 7 follow-ups</li>
+            <li>Payment links</li>
+            <li>Google Sheets or CRM sync</li>
+            <li>Quarterly AI visibility fixes</li>
+          </ul>
+          <a class="btn btn-dark" href="#demo">Book a Growth demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h3>Multi-branch</h3></div>
+          <div class="price"><b>Custom</b><span>Quoted after a 30-minute call</span></div>
+          <p class="for">For school groups, clinic chains and developers with several projects.</p>
+          <ul>
+            <li>Everything in Growth</li>
+            <li>One agent per branch, one report for you</li>
+            <li>Instagram DMs</li>
+            <li>Custom integrations (ERP, LMS, HMS)</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a class="btn btn-ghost" href="#demo">Talk to us</a>
+        </article>
+      </div>
+      <div class="guarantee">
+        <p><b>30-day results promise.</b> <span class="muted">If the agent doesn't book more visits than your last 30 days, you don't pay the first monthly fee.</span></p>
+        <a class="btn btn-primary" href="#demo">Claim it</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions owners ask.</h2></div>
+      <div class="faq">
+        <details><summary>WhatsApp and Instagram have built-in AI now. Why pay for this?</summary><p>Meta's built-in assistant answers basic questions inside the WhatsApp Business app. It doesn't pick up phone calls, book from your real calendar, follow up with people who went quiet, collect payments or send you a daily report. We build and run all of that for you, connected to the tools you already use.</p></details>
+        <details><summary>Will it say something wrong to my customers?</summary><p>The agent only answers from the information you approve: your fees, policies, timings and FAQs. When it doesn't know, it says so and hands the chat to your team on WhatsApp. You can read every conversation.</p></details>
+        <details><summary>Which languages does it speak?</summary><p>More than 50, including English, Spanish, French, German, Portuguese, Arabic, Hindi, Mandarin and Japanese. It replies in whichever language the customer writes or speaks in.</p></details>
+        <details><summary>Do I need a new phone number?</summary><p>No. We connect your existing WhatsApp Business number through the official WhatsApp Business Platform. For calls we can forward your current number to the AI receptionist after hours, or all day.</p></details>
+        <details><summary>What happens to my customers' data?</summary><p>Conversations are stored in the region you choose (US, EU, UK, Middle East or India) and used only to run your agent. We follow GDPR and local data protection laws, and you can export or delete your data at any time.</p></details>
+        <details><summary>How long does setup take?</summary><p>Seven working days. Day 1 is a call where we collect your fees, policies and FAQs. By day 5 you test the agent yourself. On day 7 it goes live.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="demo">
+    <div class="wrap">
+      <h2>Stop missing <span class="green-text">leads.</span></h2>
+      <div class="final-grid">
+        <p>Book a 15-minute demo. We'll set up a test agent with your real fees and FAQs, and you can message it before you decide.</p>
+        <form id="demo-form" class="vis-form" novalidate>
+          <div class="two">
+            <div class="input-group"><label for="d-name">Your name</label><input type="text" id="d-name" placeholder="Priya Sharma" required></div>
+            <div class="input-group"><label for="d-biz">Business name</label><input type="text" id="d-biz" placeholder="Sunrise Montessori" required></div>
+          </div>
+          <div class="two">
+            <div class="input-group"><label for="d-wa">WhatsApp number</label><input type="tel" id="d-wa" placeholder="+1 555 010 0000" inputmode="tel" required></div>
+            <div class="input-group"><label for="d-ind">Industry</label>
+              <select id="d-ind">
+                <option>School or preschool</option>
+                <option>Coaching institute</option>
+                <option>Clinic or dental</option>
+                <option>Real estate</option>
+                <option>Salon or gym</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+          <div><button class="btn btn-primary" type="submit">Book my demo <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
+          <p class="form-note" id="demo-note">We'll message you on WhatsApp to pick a time.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><svg class="logo-svg small" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 32" role="img" aria-label="Svar"><defs><linearGradient id="ftg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgb(160,224,171)"/><stop offset=".5" stop-color="rgb(255,172,46)"/><stop offset="1" stop-color="rgb(165,45,37)"/></linearGradient><clipPath id="ftc"><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z"/></clipPath></defs><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z" fill="currentColor" fill-opacity=".07"/><g clip-path="url(#ftc)"><path d="M0 17.5c4-2.6 8-2.6 12 0s8 2.6 12 0 8-2.6 12 0V32H0Z" fill="url(#ftg)"/></g><path d="M16 3C23.2 3 29 8.4 29 15S23.2 27 16 27c-1.7 0-3.3-.3-4.8-.8L5 29l1.6-5.6C4.4 21.2 3 18.3 3 15 3 8.4 8.8 3 16 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 9.6c1.4-1.5 3.3-2.4 5.4-2.6" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(42 -4.6) scale(1.17)"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.6C9 12.9 7.6 12 5.8 12 3.8 12 2.4 13.1 2.4 14.7c0 1.6 1.4 2.3 3.6 2.8 2.4.5 4.2 1.3 4.2 3.4 0 1.9-1.8 3.1-4.2 3.1-2.1 0-3.6-1-4.4-2.6"/><path d="M14.2 12l5.4 12 5.4-12"/><path d="M40 12v12M40 18a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z"/><path d="M45 24V12m0 5.4c0-3.3 2.2-5.4 5.4-5.4"/></g></g></svg><span>&copy; 2026 Svar</span></span>
+    <span>AI front desks for schools, clinics, coaching and real estate, worldwide</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Liquid background: domain-warped field coloured by the iridescent fade ---------- */
+(function () {
+  var wrap = document.getElementById('liquid');
+  var canvas = document.getElementById('liquid-canvas');
+  var gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+  if (!gl) return;
+  var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs = [
+    'precision mediump float;',
+    'uniform vec2 r;uniform float t;',
+    'const vec3 c1=vec3(0.627,0.878,0.671);',
+    'const vec3 c2=vec3(1.0,0.675,0.180);',
+    'const vec3 c3=vec3(0.647,0.176,0.145);',
+    'vec3 fade(float g){return g<0.5?mix(c1,c2,g*2.0):mix(c2,c3,(g-0.5)*2.0);}',
+    'void main(){',
+    '  vec2 uv=(gl_FragCoord.xy-0.5*r)/min(r.x,r.y)*1.6;',
+    '  vec2 w=uv;',
+    '  for(int i=1;i<7;i++){float fi=float(i);',
+    '    w.x+=0.55/fi*sin(fi*w.y*1.3+t*0.32+0.4*fi);',
+    '    w.y+=0.45/fi*cos(fi*w.x*1.1+t*0.27+1.9*fi);}',
+    '  float g=clamp(0.5+0.5*sin(w.x*0.9+w.y*0.7),0.0,1.0);',
+    '  vec3 col=fade(g);',
+    '  float sheen=pow(max(0.0,sin(w.x*2.4-w.y*1.7)),12.0)*0.35;',
+    '  col+=sheen;',
+    '  vec2 q=(gl_FragCoord.xy-vec2(0.5*r.x,0.3*r.y))/min(r.x,r.y);',
+    '  q.y*=1.25;',
+    '  float body=smoothstep(0.58,0.08,length(q+0.06*vec2(sin(w.y),cos(w.x))));',
+    '  float edge=smoothstep(0.15,0.75,0.5+0.5*sin(w.x*1.3-w.y));',
+    '  float floorFade=smoothstep(0.0,0.14,gl_FragCoord.y/r.y);',
+    '  float a=body*floorFade*mix(0.3,0.85,edge);',
+    '  gl_FragColor=vec4(col*a,a);',
+    '}'
+  ].join('\n');
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+  if (!v || !f) return;
+  var prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't');
+  wrap.classList.add('gl');
+
+  var scale = 0.5; /* render at half resolution: the liquid is soft, so this is invisible and cheap */
+  function resize() {
+    var w = Math.max(1, Math.round(canvas.clientWidth * scale)), hgt = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; gl.viewport(0, 0, w, hgt); }
+  }
+  function draw(time) { resize(); gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, time); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { draw(8); window.addEventListener('resize', function () { draw(8); }); return; }
+
+  var visible = true, start = performance.now(), raf = 0;
+  function loop(now) { draw((now - start) / 1000 + 8); raf = visible ? requestAnimationFrame(loop) : 0; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(wrap);
+  }
+  raf = requestAnimationFrame(loop);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ---------- Hero headline: letters rise in, then the last word cycles through languages ---------- */
+(function () {
+  var l1 = document.getElementById('hero-l1');
+  var swap = document.getElementById('hero-swap');
+  var tag = document.getElementById('lang-tag');
+  var words = [
+    ['answered.', 'English', 'en'],
+    ['respondida.', 'Español', 'es'],
+    ['répondue.', 'Français', 'fr'],
+    ['beantwortet.', 'Deutsch', 'de'],
+    ['تمّت الإجابة', 'العربية', 'ar'],
+    ['उत्तरित।', 'हिन्दी', 'hi'],
+    ['回答済み。', '日本語', 'ja']
+  ];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || reduce) return;
+
+  function split(el) {
+    var text = el.textContent;
+    el.textContent = '';
+    return Array.from(text).map(function (c) {
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = c === ' ' ? ' ' : c;
+      el.appendChild(s);
+      return s;
+    });
+  }
+
+  var i = 0;
+  function next() {
+    i = (i + 1) % words.length;
+    var w = words[i];
+    gsap.to(swap, { yPercent: -115, duration: 0.45, ease: 'power3.in', onComplete: function () {
+      swap.textContent = w[0];
+      swap.lang = w[2];
+      swap.dir = w[2] === 'ar' ? 'rtl' : 'ltr';
+      tag.textContent = w[1];
+      gsap.fromTo(tag, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+      gsap.fromTo(swap, { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: 'expo.out', onComplete: function () {
+        gsap.delayedCall(1.8, next);
+      } });
+    } });
+  }
+
+  var tl = gsap.timeline({ delay: 0.15 });
+  tl.from(split(l1), { yPercent: 115, rotate: 8, duration: 1, ease: 'expo.out', stagger: 0.03 })
+    .from(swap, { yPercent: 115, duration: 1.1, ease: 'expo.out' }, '-=0.75')
+    .from('.hero .lede, .hero .cta-row, .hero .stats', { y: 24, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, '-=0.6')
+    .from('.hero .demo', { y: 60, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.6')
+    .add(function () { gsap.delayedCall(1.2, next); });
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Chat demo ---------- */
+  var scripts = {
+    wa: {
+      status: 'AI front desk · WhatsApp',
+      msgs: [
+        ['in', 'Hola, ¿cuánto cuesta la matrícula de preescolar?', '10:42 pm'],
+        ['out', '¡Hola! La cuota anual de preescolar 2027–28 es de $8,400, en 2 pagos. ¿Qué edad tiene su hijo?', '10:42 pm'],
+        ['in', '3 años y 4 meses. ¿Tienen autobús desde el centro?', '10:43 pm'],
+        ['out', 'Sí, hay ruta desde el centro ($120 al mes). ¿Reservamos una visita? Este sábado hay horarios a las 10:30 y a las 12:00.', '10:43 pm'],
+        ['in', 'Las 10:30, perfecto', '10:44 pm'],
+        ['out', 'Reservado: sábado 5 de diciembre, 10:30. Puede asegurar la plaza pagando la inscripción de $150.<br><span class="pay">Pagar $150</span>', '10:44 pm'],
+        ['system', 'Payment received · added to Admissions sheet']
+      ]
+    },
+    call: {
+      status: 'AI receptionist · voice call',
+      msgs: [
+        ['system', 'Incoming call · 8:15 pm · after hours'],
+        ['out', 'Good evening, Sunrise Montessori. I\'m the school\'s assistant. How can I help?', '0:02'],
+        ['in', 'Hi, do you have daycare after school hours? Both of us work till 6.', '0:07'],
+        ['out', 'Yes. Daycare runs until 7 pm on weekdays, with an evening snack. It\'s $350 a month on top of tuition. Which class is your child joining?', '0:15'],
+        ['in', 'Junior KG. Can we see the daycare room?', '0:22'],
+        ['out', 'Of course. I can book you for Saturday at 12 pm. I\'ll send the address and a reminder to this number on WhatsApp.', '0:30'],
+        ['system', 'Call summary sent to the owner on WhatsApp']
+      ]
+    },
+    web: {
+      status: 'AI front desk · website chat',
+      msgs: [
+        ['in', 'Quand commencent les inscriptions ?', '6:58 am'],
+        ['out', 'Bonjour ! Les inscriptions 2027–28 sont ouvertes. Quel âge a votre enfant ?', '6:58 am'],
+        ['in', '2.5 years. Playgroup ok?', '6:59 am'],
+        ['out', 'Playgroup is for ages 2 to 3, so yes. Only 6 seats are left for June 2027. Shall I book a visit this week?', '6:59 am'],
+        ['in', 'Yes, Thursday evening', '7:00 am'],
+        ['out', 'Thursday, 3 Dec at 4:30 pm is confirmed. You\'ll get a reminder on WhatsApp the day before.', '7:00 am'],
+        ['system', 'Lead saved · follow-up scheduled']
+      ]
+    }
+  };
+
+  var body = document.getElementById('demo-body');
+  var statusEl = document.getElementById('demo-status');
+  var tabs = document.querySelectorAll('.demo-tab');
+  var timers = [];
+  var current = 'wa';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function render(channel, animate) {
+    clearTimers();
+    current = channel;
+    var s = scripts[channel];
+    statusEl.textContent = s.status;
+    body.innerHTML = '';
+    var nodes = s.msgs.map(function (m) {
+      var el = document.createElement('div');
+      el.className = 'msg ' + m[0];
+      el.innerHTML = m[1] + (m[2] ? '<span class="meta">' + m[2] + '</span>' : '');
+      if (animate) el.classList.add('pending');
+      body.appendChild(el);
+      return el;
+    });
+    if (!animate) return;
+    nodes.forEach(function (el, i) {
+      timers.push(setTimeout(function () { el.classList.remove('pending'); }, 250 + i * 700));
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      render(t.dataset.channel, !reduce);
+    });
+  });
+  document.getElementById('replay').addEventListener('click', function () { render(current, !reduce); });
+
+  render('wa', !reduce);
+
+  /* ---------- Missed-lead calculator ---------- */
+  var inr = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  function rupees(n) { return '$' + inr.format(Math.round(n)); }
+  function short(n) {
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e4) return '$' + (n / 1e3).toFixed(1) + 'K';
+    return rupees(n);
+  }
+  var ids = ['enq', 'miss', 'conv', 'val'];
+  var els = {};
+  ids.forEach(function (k) { els[k] = document.getElementById('c-' + k); });
+
+  function calc() {
+    var enq = +els.enq.value, miss = +els.miss.value / 100, conv = +els.conv.value / 100, val = +els.val.value;
+    document.getElementById('o-enq').textContent = enq;
+    document.getElementById('o-miss').textContent = Math.round(miss * 100) + '%';
+    document.getElementById('o-conv').textContent = Math.round(conv * 100) + '%';
+    document.getElementById('o-val').textContent = rupees(val);
+    var missedMonth = enq * 4.33 * miss;
+    var custLost = missedMonth * conv;
+    var lost = custLost * val;
+    document.getElementById('r-lost').textContent = rupees(lost);
+    document.getElementById('r-missed').textContent = inr.format(Math.round(missedMonth));
+    document.getElementById('r-cust').textContent = inr.format(Math.round(custLost));
+    document.getElementById('r-year').textContent = short(lost * 12);
+  }
+  ids.forEach(function (k) { els[k].addEventListener('input', calc); });
+  calc();
+
+  /* ---------- Forms (no backend yet: confirm in-page) ---------- */
+  function wire(formId, noteId, message) {
+    var form = document.getElementById(formId);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (i) { return !i.value.trim(); });
+      var note = document.getElementById(noteId);
+      if (missing.length) {
+        note.textContent = 'Please fill in ' + missing.map(function (i) { return form.querySelector('label[for="' + i.id + '"]').textContent.toLowerCase(); }).join(', ') + '.';
+        note.className = 'form-note';
+        missing[0].focus();
+        return;
+      }
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var payload = formId === 'vis-form'
+        ? { kind: 'visibility', business: v('v-name'), city: v('v-city'), whatsapp: v('v-wa') }
+        : { kind: 'demo', name: v('d-name'), business: v('d-biz'), whatsapp: v('d-wa'), industry: v('d-ind') };
+      var button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong.'); }); })
+        .then(function () {
+          note.textContent = message;
+          note.className = 'success';
+          form.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+        })
+        .catch(function (err) { note.textContent = err.message + ' Please try again.'; note.className = 'form-note'; })
+        .finally(function () { if (button) button.disabled = false; });
+    });
+  }
+  wire('vis-form', 'vis-note', 'Got it. Your AI visibility report will arrive on WhatsApp within 24 hours.');
+  wire('demo-form', 'demo-note', 'Thanks. We\'ll message you on WhatsApp today to fix a demo time.');
+})();
+</script>
+
+<script src="/widget.js" data-business="sunrise-montessori" data-label="Try the live agent" async></script>
+</body>
+</html>
