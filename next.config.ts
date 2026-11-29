@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
+  devIndicators: false,
   // The marketing site is a hand-built static page in /public; serve it at "/".
   async rewrites() {
     return {

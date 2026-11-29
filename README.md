@@ -1,8 +1,46 @@
-# Svar
+<p align="center">
+  <img src="docs/hero.jpg" alt="Svar landing page: Every enquiry, answered." width="820">
+</p>
 
-**An open-source AI front desk for small businesses.** Svar answers customers on your website and on WhatsApp, in their language, books visits from your real open slots, saves leads, and hands the conversation to a person when it should. Bring your own model: Claude, or anything with an OpenAI-compatible API, including local models.
+<h1 align="center">Svar</h1>
 
-*Svar* means "answer" in Norwegian, Swedish and Danish.
+<p align="center">
+  <b>An open-source AI front desk for small businesses.</b><br>
+  Answers customers on your website and WhatsApp in their language, books visits, saves leads, and hands off to a person when it should.<br>
+  Works with Claude or any OpenAI-compatible model, including local ones through Ollama.
+</p>
+
+<p align="center">
+  <a href="https://svar-frontdesk.vercel.app">Live site</a> ·
+  <a href="#run-it-locally">Run locally</a> ·
+  <a href="#use-your-own-model">Use your own model</a> ·
+  <a href="#deploy">Deploy</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black">
+  <img alt="Models: Claude, OpenAI, Gemini, Ollama" src="https://img.shields.io/badge/models-Claude%20%7C%20OpenAI%20%7C%20Gemini%20%7C%20Ollama-orange">
+  <a href="https://github.com/tanishqpandey1997-sketch/svar/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/tanishqpandey1997-sketch/svar?style=social"></a>
+</p>
+
+<p align="center">
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ftanishqpandey1997-sketch%2Fsvar&env=DATABASE_URL,ANTHROPIC_API_KEY&envDescription=A%20Postgres%20connection%20string%20(Neon%27s%20free%20tier%20works)%20and%20a%20Claude%20API%20key.%20To%20use%20another%20model%2C%20set%20the%20LLM_*%20variables%20instead.&envLink=https%3A%2F%2Fgithub.com%2Ftanishqpandey1997-sketch%2Fsvar%23use-your-own-model&project-name=svar&repository-name=svar"><img src="https://vercel.com/button" alt="Deploy with Vercel"></a>
+</p>
+
+*Svar* means "answer" in Norwegian, Swedish and Danish. If it's useful to you, a star helps other people find it.
+
+## Screenshots
+
+**Owner dashboard:** today's enquiries, chats that need a person, and upcoming visits.
+
+<img src="docs/dashboard.jpg" alt="Svar dashboard showing today's conversations, leads, bookings and chats that need a reply" width="820">
+
+**Every conversation, in any language:** here the agent answers in Spanish, checks open times and books a visit.
+
+<img src="docs/conversation.jpg" alt="A WhatsApp conversation in Spanish where the agent shares fees and books a campus visit" width="820">
+
+<sub>Screenshots use sample data for the demo school, Sunrise Montessori.</sub>
 
 ## What it does
 
@@ -49,7 +87,9 @@ Create your own business at `/signup`, fill in **Agent settings**, then test it 
 
 ## Deploy
 
-**Vercel + Neon** (what the hosted Svar uses):
+**One click:** use the **Deploy with Vercel** button at the top. It asks for `DATABASE_URL` and `ANTHROPIC_API_KEY`.
+
+**Step by step on Vercel + Neon** (what the hosted Svar uses):
 
 1. Import the repo into Vercel.
 2. In the project, add **Neon** from the Marketplace. It sets `DATABASE_URL`.

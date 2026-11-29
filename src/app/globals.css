@@ -125,7 +125,7 @@ td a:hover { text-decoration: underline; }
 .tag.hot { border-color: rgb(255, 172, 46); color: rgb(255, 172, 46); }
 .tag.good { border-color: rgb(160, 224, 171); color: rgb(160, 224, 171); }
 .list { display: grid; gap: 0; }
-.list a, .list div.row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.list a, .list div.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .list > :last-child { border-bottom: 0; }
 .empty { color: var(--color-felt-gray); font-size: 14px; }
 pre.code { margin: 0; padding: 16px; overflow-x: auto; background: var(--color-obsidian); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }

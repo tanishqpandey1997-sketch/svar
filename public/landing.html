@@ -225,6 +225,7 @@ p { margin: 0; }
 }
 .hero h1 .line { display: block; overflow: hidden; padding-block: 0.04em 0.1em; }
 .hero h1 .swap { display: inline-block; white-space: nowrap; }
+.hero h1 .word { display: inline-block; white-space: nowrap; }
 .hero h1 .ch { display: inline-block; will-change: transform; }
 .lang-tag { margin-top: var(--spacing-16); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--color-surface-50); letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; min-height: 1.4em; }
 .hero-grid { display: grid; justify-items: center; gap: var(--spacing-76); margin-top: var(--spacing-32); }
@@ -868,16 +869,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!window.gsap || reduce) return;
 
+  // Letters are wrapped per word, and words stay unbreakable, so lines only break between words.
   function split(el) {
-    var text = el.textContent;
+    var words = el.textContent.split(' ');
+    var chars = [];
     el.textContent = '';
-    return Array.from(text).map(function (c) {
-      var s = document.createElement('span');
-      s.className = 'ch';
-      s.textContent = c === ' ' ? ' ' : c;
-      el.appendChild(s);
-      return s;
+    words.forEach(function (w, i) {
+      if (i > 0) el.appendChild(document.createTextNode(' '));
+      var word = document.createElement('span');
+      word.className = 'word';
+      Array.from(w).forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = c;
+        word.appendChild(s);
+        chars.push(s);
+      });
+      el.appendChild(word);
     });
+    return chars;
   }
 
   var i = 0;
