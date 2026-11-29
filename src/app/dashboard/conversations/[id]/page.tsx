@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth";
-import { getConversation, setNeedsHuman } from "@/lib/db";
+import { getConversation } from "@/lib/db";
+import { toggleNeedsHuman } from "../../actions";
 import { transcript } from "@/lib/agent";
 
 export const metadata = { title: "Conversation" };
@@ -13,14 +13,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const conversation = await getConversation(id);
   if (!conversation || conversation.businessId !== business.id) notFound();
 
-  async function toggleResolved() {
-    "use server";
-    const { business } = await requireOwner();
-    const c = await getConversation(id);
-    if (!c || c.businessId !== business.id) return;
-    await setNeedsHuman(id, !c.needsHuman);
-    revalidatePath(`/dashboard/conversations/${id}`);
-  }
+  const toggleResolved = toggleNeedsHuman.bind(null, id);
 
   const items = transcript(conversation.messages);
   return (

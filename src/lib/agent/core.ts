@@ -1,31 +1,30 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import {
-  bookedSlots, createBooking, saveConversationMessages, setContactName, setNeedsHuman, upsertLeadForConversation,
+  bookedSlots, createBooking, setContactName, setNeedsHuman, upsertLeadForConversation,
   type Business, type Conversation,
-} from "./db";
-import { localNow, openSlots, prettySlot } from "./slots";
+} from "../db";
+import { localNow, openSlots, prettySlot } from "../slots";
 
-const MODEL = "claude-opus-5-5";
-// Server-side refusal fallback: if a safety classifier declines, the API reruns the request on a fallback model.
-const BETAS = ["server-side-fallback-2026-07-01"];
+/* Provider-neutral pieces of the agent: the prompt, the tool definitions and what the tools do. */
 
-let client: Anthropic | null = null;
-function anthropic(): Anthropic {
-  client ??= new Anthropic();
-  return client;
-}
+export type ToolSpec = { name: string; description: string; parameters: Record<string, unknown> };
+export type ToolContext = { business: Business; conversation: Conversation };
+export type ToolResult = { content: string; isError?: boolean };
 
-export class AgentNotConfiguredError extends Error {}
+/** What a provider needs to run one customer turn. */
+export type TurnInput = {
+  system: string;
+  history: unknown[]; // the provider's own message format, as saved last turn
+  userText: string;
+  ctx: ToolContext;
+  onText?: (delta: string) => void;
+};
+export type TurnOutput = { reply: string; messages: unknown[]; refused?: boolean };
 
-export function agentConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
-}
+export const MAX_TOOL_STEPS = 8;
 
-/* ---------------- Prompt ---------------- */
-
-function systemPrompt(business: Business, channel: Conversation["channel"]): string {
+export function systemPrompt(business: Business, channel: Conversation["channel"]): string {
   const today = localNow(business.timezone);
   const style =
     channel === "whatsapp"
@@ -51,26 +50,20 @@ ${business.knowledge || "(The owner hasn't added details yet. Offer to take the 
 </business_information>`;
 }
 
-/* ---------------- Tools ---------------- */
-
-const tools: Anthropic.Beta.BetaTool[] = [
+export const TOOLS: ToolSpec[] = [
   {
     name: "get_available_slots",
     description: "List open times for a visit or appointment over the next 7 days, in the business's local time. Call before offering any times.",
-    eager_input_streaming: true,
-    input_schema: {
+    parameters: {
       type: "object",
-      properties: {
-        from_date: { type: "string", description: "Optional first date to search from, YYYY-MM-DD. Defaults to today." },
-      },
+      properties: { from_date: { type: "string", description: "Optional first date to search from, YYYY-MM-DD. Defaults to today." } },
       additionalProperties: false,
     },
   },
   {
     name: "book_visit",
     description: "Book a visit or appointment in one of the open slots from get_available_slots.",
-    eager_input_streaming: true,
-    input_schema: {
+    parameters: {
       type: "object",
       properties: {
         slot: { type: "string", description: "Exactly as returned by get_available_slots, format 'YYYY-MM-DD HH:MM'." },
@@ -85,8 +78,7 @@ const tools: Anthropic.Beta.BetaTool[] = [
   {
     name: "save_lead",
     description: "Save or update the customer's details and interest so the team can follow up.",
-    eager_input_streaming: true,
-    input_schema: {
+    parameters: {
       type: "object",
       properties: {
         name: { type: "string" },
@@ -100,8 +92,7 @@ const tools: Anthropic.Beta.BetaTool[] = [
   {
     name: "request_human",
     description: "Flag this conversation for a team member to take over.",
-    eager_input_streaming: true,
-    input_schema: {
+    parameters: {
       type: "object",
       properties: { reason: { type: "string", description: "Why a person is needed, in one sentence." } },
       required: ["reason"],
@@ -110,21 +101,29 @@ const tools: Anthropic.Beta.BetaTool[] = [
   },
 ];
 
+export const TOOL_LABELS: Record<string, string> = {
+  get_available_slots: "Checked open times",
+  book_visit: "Booked a visit",
+  save_lead: "Saved lead details",
+  request_human: "Asked for a team member",
+};
+
+// Optional fields accept null too: many models send null for "not given".
+const opt = z.string().nullish().transform((v) => v ?? undefined);
 const inputs = {
-  get_available_slots: z.object({ from_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
-  book_visit: z.object({ slot: z.string(), name: z.string().min(1), contact: z.string().min(3), notes: z.string().optional() }),
-  save_lead: z.object({ name: z.string().optional(), contact: z.string().optional(), interest: z.string().optional(), notes: z.string().optional() }),
+  get_available_slots: z.object({ from_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish().transform((v) => v ?? undefined) }),
+  book_visit: z.object({ slot: z.string(), name: z.string().min(1), contact: z.string().min(3), notes: opt }),
+  save_lead: z.object({ name: opt, contact: opt, interest: opt, notes: opt }),
   request_human: z.object({ reason: z.string() }),
 };
 
-type ToolContext = { business: Business; conversation: Conversation };
-
-async function runTool(name: string, rawInput: unknown, ctx: ToolContext): Promise<{ content: string; isError?: boolean }> {
+/** Runs a tool call. Inputs come from the model, so every input is validated first. */
+export async function runTool(name: string, rawInput: unknown, ctx: ToolContext): Promise<ToolResult> {
   const { business, conversation } = ctx;
   const source = conversation.channel === "whatsapp" ? "whatsapp" : "web_chat";
   switch (name) {
     case "get_available_slots": {
-      const p = inputs.get_available_slots.safeParse(rawInput);
+      const p = inputs.get_available_slots.safeParse(rawInput ?? {});
       if (!p.success) return { content: `Invalid input: ${p.error.message}`, isError: true };
       const today = localNow(business.timezone).date;
       const slots = openSlots(business.visitSlots, business.timezone, await bookedSlots(business.id, today), 7, p.data.from_date);
@@ -148,7 +147,7 @@ async function runTool(name: string, rawInput: unknown, ctx: ToolContext): Promi
       return { content: `Booked: ${prettySlot(booking.slot)} for ${booking.name}. Reference ${booking.id.slice(0, 8).toUpperCase()}.` };
     }
     case "save_lead": {
-      const p = inputs.save_lead.safeParse(rawInput);
+      const p = inputs.save_lead.safeParse(rawInput ?? {});
       if (!p.success) return { content: `Invalid input: ${p.error.message}`, isError: true };
       await upsertLeadForConversation(business.id, conversation.id, source, p.data);
       if (p.data.name) await setContactName(conversation.id, p.data.name);
@@ -164,115 +163,4 @@ async function runTool(name: string, rawInput: unknown, ctx: ToolContext): Promi
     default:
       return { content: `Unknown tool ${name}`, isError: true };
   }
-}
-
-/* ---------------- Loop ---------------- */
-
-const REFUSAL_REPLY = "Sorry, I can't help with that here. I've passed your message to the team and someone will get back to you.";
-
-/**
- * Runs one customer turn: appends the message, loops through tool calls, saves the full
- * conversation (including thinking blocks, passed back unchanged on later turns) and
- * returns the reply text. `onText` receives text deltas for live streaming.
- */
-export async function runAgentTurn(opts: {
-  business: Business;
-  conversation: Conversation;
-  userText: string;
-  onText?: (delta: string) => void;
-}): Promise<string> {
-  if (!agentConfigured()) {
-    throw new AgentNotConfiguredError(
-      process.env.NODE_ENV === "production"
-        ? "Our assistant is offline for a moment. Please try again shortly."
-        : "Add ANTHROPIC_API_KEY to .env.local to turn on the AI agent.",
-    );
-  }
-
-  const { business, conversation, onText } = opts;
-  const messages: Anthropic.Beta.BetaMessageParam[] = [...conversation.messages, { role: "user", content: opts.userText }];
-  const system = systemPrompt(business, conversation.channel);
-  let replyText = "";
-  let jsonRetries = 0;
-
-  for (let step = 0; step < 8; step++) {
-    const stream = anthropic().beta.messages.stream({
-      model: MODEL,
-      max_tokens: 16000,
-      betas: BETAS,
-      fallbacks: "default",
-      output_config: { effort: "low" }, // front-desk chat: fast replies; thinking stays adaptive
-      cache_control: { type: "ephemeral" },
-      system,
-      tools,
-      messages,
-    });
-    if (onText) stream.on("text", (delta) => onText(delta));
-
-    let message: Anthropic.Beta.BetaMessage;
-    try {
-      message = await stream.finalMessage();
-      jsonRetries = 0;
-    } catch (err) {
-      // A tool input that couldn't be parsed, or a dropped connection: retry the turn. API errors are rethrown.
-      if (err instanceof Anthropic.APIError || jsonRetries++ >= 2) throw err;
-      continue;
-    }
-
-    for (const block of message.content) if (block.type === "text") replyText += block.text;
-
-    if (message.stop_reason === "refusal") {
-      await setNeedsHuman(conversation.id, true);
-      if (!replyText) {
-        replyText = REFUSAL_REPLY;
-        onText?.(REFUSAL_REPLY);
-      }
-      messages.push({ role: "assistant", content: [{ type: "text", text: replyText }] });
-      break;
-    }
-
-    messages.push({ role: "assistant", content: message.content });
-
-    if (message.stop_reason === "pause_turn") continue;
-    const toolUses = message.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
-    if (toolUses.length === 0) break; // end_turn or another terminal stop
-    if (message.stop_reason === "max_tokens") throw new Error("Reply was cut off (max_tokens).");
-
-    const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
-    for (const t of toolUses) {
-      const r = await runTool(t.name, t.input, { business, conversation });
-      results.push({ type: "tool_result", tool_use_id: t.id, content: r.content, ...(r.isError ? { is_error: true } : {}) });
-    }
-    messages.push({ role: "user", content: results });
-    // Separate the text of consecutive steps in the live stream.
-    if (replyText && onText) { onText("\n\n"); replyText += "\n\n"; }
-  }
-
-  await saveConversationMessages(conversation.id, messages);
-  return replyText.trim();
-}
-
-/* ---------------- Transcript helpers for the dashboard ---------------- */
-
-export type TranscriptItem = { role: "customer" | "agent" | "action"; text: string };
-
-export function transcript(messages: Anthropic.Beta.BetaMessageParam[]): TranscriptItem[] {
-  const out: TranscriptItem[] = [];
-  for (const m of messages) {
-    if (typeof m.content === "string") {
-      out.push({ role: m.role === "user" ? "customer" : "agent", text: m.content });
-      continue;
-    }
-    for (const b of m.content ?? []) {
-      if (b.type === "text" && b.text.trim()) out.push({ role: m.role === "user" ? "customer" : "agent", text: b.text });
-      if (b.type === "tool_use") {
-        const label: Record<string, string> = {
-          get_available_slots: "Checked open times", book_visit: "Booked a visit",
-          save_lead: "Saved lead details", request_human: "Asked for a team member",
-        };
-        out.push({ role: "action", text: label[b.name] ?? b.name });
-      }
-    }
-  }
-  return out;
 }

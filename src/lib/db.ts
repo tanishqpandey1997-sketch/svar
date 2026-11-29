@@ -1,7 +1,6 @@
 import "server-only";
 import postgres from "postgres";
 import { randomUUID } from "node:crypto";
-import type Anthropic from "@anthropic-ai/sdk";
 import { hashPassword } from "./password";
 
 /*
@@ -38,7 +37,8 @@ export type Conversation = {
   channel: Channel;
   contact: string | null;
   contactName: string | null;
-  messages: Anthropic.Beta.BetaMessageParam[];
+  provider: string; // which model provider wrote `messages`
+  messages: unknown[]; // that provider's own message format
   needsHuman: boolean;
   lastMessageAt: string;
   createdAt: string;
@@ -136,11 +136,13 @@ async function migrate(sql: Sql) {
       channel TEXT NOT NULL,
       contact TEXT,
       contact_name TEXT,
+      provider TEXT NOT NULL DEFAULT 'anthropic',
       messages TEXT NOT NULL DEFAULT '[]',
       needs_human BOOLEAN NOT NULL DEFAULT FALSE,
       last_message_at TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    ALTER TABLE conversations ADD COLUMN IF NOT EXISTS provider TEXT NOT NULL DEFAULT 'anthropic';
     CREATE INDEX IF NOT EXISTS conversations_business ON conversations(business_id, last_message_at);
     CREATE INDEX IF NOT EXISTS conversations_contact ON conversations(business_id, channel, contact);
     CREATE TABLE IF NOT EXISTS leads (
@@ -243,7 +245,7 @@ function toConversation(r: Row): Conversation {
   return {
     id: String(r.id), businessId: String(r.business_id), channel: r.channel as Channel,
     contact: s(r.contact), contactName: s(r.contact_name),
-    messages: JSON.parse(String(r.messages)) as Anthropic.Beta.BetaMessageParam[],
+    provider: String(r.provider ?? "anthropic"), messages: JSON.parse(String(r.messages)) as unknown[],
     needsHuman: r.needs_human === true, lastMessageAt: String(r.last_message_at), createdAt: String(r.created_at),
   };
 }
@@ -355,9 +357,9 @@ export async function findConversationByContact(businessId: string, channel: Cha
                         ORDER BY last_message_at DESC LIMIT 1`;
   return r ? toConversation(r) : null;
 }
-export async function saveConversationMessages(id: string, messages: Anthropic.Beta.BetaMessageParam[]) {
+export async function saveConversationMessages(id: string, provider: string, messages: unknown[]) {
   const sql = await db();
-  await sql`UPDATE conversations SET messages = ${JSON.stringify(messages)}, last_message_at = ${now()} WHERE id = ${id}`;
+  await sql`UPDATE conversations SET provider = ${provider}, messages = ${JSON.stringify(messages)}, last_message_at = ${now()} WHERE id = ${id}`;
 }
 export async function setNeedsHuman(id: string, value: boolean) {
   const sql = await db();

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireOwner } from "@/lib/auth";
 import { listBookings, listConversations, stats } from "@/lib/db";
-import { agentConfigured, transcript } from "@/lib/agent";
+import { agentConfigured, agentSetupHint, transcript } from "@/lib/agent";
 import { daysAgoIso, localNow, prettySlot } from "@/lib/slots";
 
 export const metadata = { title: "Today" };
@@ -36,7 +36,7 @@ export default async function TodayPage() {
 
       {!agentConfigured() && (
         <p className="notice error" style={{ marginBottom: 24 }}>
-          The AI agent is off. Add <code>ANTHROPIC_API_KEY</code> to <code>.env.local</code> and restart the server.
+          The AI agent is off. {agentSetupHint()} Then restart the server.
         </p>
       )}
 

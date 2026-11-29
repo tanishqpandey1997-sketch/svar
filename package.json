@@ -24,5 +24,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "typescript": "^5"
-  }
+  },
+  "license": "AGPL-3.0-only",
+  "description": "Open-source AI front desk: answers website and WhatsApp enquiries, books visits and saves leads. Works with Claude or any OpenAI-compatible model."
 }
